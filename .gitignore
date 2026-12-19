@@ -1,0 +1,13 @@
+.taste-skill/
+.playwright-cli/
+output/playwright/
+node_modules/
+.env
+.env.*
+*.zip
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
