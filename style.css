@@ -90,3 +90,23 @@ small,footer{font-size:13px}
 }
 @media(max-width:365px){.logo{font-size:14px}header .pill{padding:10px}.blue{font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+.language{font-weight:800;color:#aab7ff}
+.price{display:flex;gap:10px;justify-content:space-between;border-bottom:1px solid var(--line);padding:14px 0}
+.price b{white-space:nowrap}
+.list .project{display:grid;width:100%;grid-template-columns:15% 32% auto;align-items:center;gap:2%;padding:16px 0;border-top:1px solid var(--line)}
+.project .cover img{filter:brightness(.68)}
+.project.sonic img{filter:none}
+.project.blade b,.project.barber b{font:800 12cqw Manrope;letter-spacing:-.06em}
+.project.garage b{font:italic 800 18cqw Manrope;color:#ff572d}
+.projects:not(.list) .sonic{grid-column:1/-1}
+.projects:not(.list) .sonic .cover{aspect-ratio:3}
+.projects:not(.list) .sonic b{font-size:8cqw}
+html[lang=en] h1{font-size:min(8vw,120px)}
+@media(max-width:1000px){nav{gap:13px;font-size:14px}.logo{font-size:16px}}
+@media(max-width:760px){
+.list .project{grid-template-columns:25% auto;gap:0 12px}
+html[lang=en] h1{font-size:14vw}
+.projects:not(.list) .sonic .cover{aspect-ratio:1.48}
+header{column-gap:6px}
+.price{font-size:16px}
+}
