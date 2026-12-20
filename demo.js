@@ -28,3 +28,41 @@ if (form) {
   }
   calculate()
 }
+
+const gallery = document.querySelector('.atria .intro')
+if (gallery) {
+  const pictures = [...document.querySelectorAll('figure img')]
+  const hero = gallery.querySelector('img')
+  const controls = document.createElement('div')
+  controls.className = 'slides'
+  let current = 0
+  const english = document.documentElement.lang === 'en'
+  for (const direction of [-1, 1]) {
+    const button = document.createElement('button')
+    const previous = direction < 0
+    button.textContent = previous ? '←' : '→'
+    button.setAttribute('aria-label', previous
+      ? (english ? 'Previous interior' : 'Попередній інтер’єр')
+      : (english ? 'Next interior' : 'Наступний інтер’єр'))
+    button.onclick = () => {
+      current = (current + direction + pictures.length) % pictures.length
+      hero.src = pictures[current].src
+      hero.alt = pictures[current].nextElementSibling.textContent
+    }
+    controls.append(button)
+  }
+  gallery.append(controls)
+}
+
+const sonicTitle = document.querySelector('.sonic h1')
+if (sonicTitle) {
+  const wave = document.createElement('div')
+  wave.className = 'wave'
+  wave.setAttribute('aria-hidden', 'true')
+  for (let i = 0; i < 32; i++) {
+    const bar = document.createElement('i')
+    bar.style.height = (12 + 86 * Math.abs(Math.sin(i * .32) * Math.cos(i * .73))) + '%'
+    wave.append(bar)
+  }
+  sonicTitle.before(wave)
+}
